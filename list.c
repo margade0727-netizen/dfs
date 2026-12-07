@@ -20,7 +20,19 @@ void l_push_back(List *p, int x)
  */
 void l_push_front(List *p, int x)
 {
-	/* Энд оруулах үйлдлийг хийнэ үү */
+	Elm *new_node;
+  new_node = (Elm *)malloc(sizeof(Elm));
+  new_node->x = x;
+  if(p->head == NULL){ //list hooson bvl
+    p->head = new_node;
+    p->tail = new_node;
+    new_node->next = NULL;
+  } else {
+    Elm *temp = p->head;
+    p->head = new_node;
+    p->head->next=temp;
+  }
+  p->len++;
 }
 
 /*
