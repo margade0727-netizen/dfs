@@ -49,9 +49,9 @@ void gr_connected_components(Graph *g, int *cc)
     for(i=1; i<=g->n; i++){
       if(visited[i]==0){
         int ccc = 0;
-        dfs_visit(g, ccc, i, visited);
+        dfs_visit(g, &ccc, i, visited);
         cc[0]++;
-        cc[cc[0]]==ccc;
+        cc[cc[0]]= ccc;
       }
     }
 }
