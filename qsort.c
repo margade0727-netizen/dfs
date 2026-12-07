@@ -24,7 +24,7 @@ static void insertion_sort(int a[], int lo, int hi)
         key = a[i];
         j = i - 1;
 
-        while (j >= lo && a[j] > key) {
+        while (j >= lo && a[j] < key) {
             a[j + 1] = a[j];
             j--;
         }
@@ -82,10 +82,10 @@ static void _single_pivot_qsort(int a[], int lo, int hi)
     int j = hi;
 
     while (1) {
-        while (i <= hi && a[i] < pivot)
+        while (i <= hi && a[i] > pivot)
             i++;
 
-        while (j > lo && a[j] > pivot)
+        while (j > lo && a[j] < pivot)
             j--;
 
         if (i >= j)
@@ -124,7 +124,7 @@ static void _dual_pivot_qsort(int a[], int lo, int hi)
         return;
     }
 
-    if (a[lo] > a[hi])
+    if (a[lo] < a[hi])
         swap(&a[lo], &a[hi]);
 
     int pivot1 = a[lo];
@@ -135,19 +135,19 @@ static void _dual_pivot_qsort(int a[], int lo, int hi)
     int i = left;
 
     while (i <= right) {
-        if (a[i] < pivot1) {
+        if (a[i] > pivot1) {
             swap(&a[i], &a[left]);
             left++;
             i++;
         }
-        else if (a[i] > pivot2) {
-            while (a[right] > pivot2 && i < right)
+        else if (a[i] < pivot2) {
+            while (a[right] < pivot2 && i < right)
                 right--;
 
             swap(&a[i], &a[right]);
             right--;
 
-            if (a[i] < pivot1) {
+            if (a[i] > pivot1) {
                 swap(&a[i], &a[left]);
                 left++;
             }
