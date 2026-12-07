@@ -3,9 +3,18 @@
 /* p-ийн зааж буй List-д x утгыг төгсгөлд хийнэ */
 void l_push_back(List *p, int x)
 {
-	/* Энд оруулах үйлдлийг хийнэ үү */
+	Elm *new_node;
+  new_node = (Elm *)malloc(sizeof(Elm));
+  new_node->x = x;
+  if(p->head == NULL){ //list hooson bvl
+    p->head = new_node;
+    p->tail = new_node;
+  } else {
+    p->tail->next = new_node;
+  }
+  new_node->next = NULL;
+  p->len++;
 }
-
 /* p-ийн зааж буй List-д x утгыг эхэнд хийнэ
    Бүх элементүүд нэг нэг байрлал хойшилно.
  */

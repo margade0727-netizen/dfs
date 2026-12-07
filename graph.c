@@ -32,5 +32,8 @@ void gr_connected_components(Graph *g, int *cc)
 */
 void gr_add_edge(Graph *g, int x, int y)
 {
-    /* Энд функцийг хэрэгжүүл */
+    l_push_back(&g->adj[x], y); //x iin tugsguld y nemed
+    l_push_back(&g->adj[y], x); //y iin tugsguld x nemed 
+    // yr ni holbod ghiu
+    g->m++; //tgd irmegee +1 hiine.
 }
