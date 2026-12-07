@@ -150,7 +150,6 @@ void l_print(List *p)
 {
     /* Энд хэвлэх үйлдлийг хийнэ үү */
     Elm *current = p->head;
-
     while (current != NULL) {
         printf("%d ", current->x);
         current = current->next;
